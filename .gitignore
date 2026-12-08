@@ -3,6 +3,7 @@ normas_docs_academicos.pdf
 normas_ficheiro_latex.pdf
 normas_trab_academicos.pdf
 
+*.aux
 *.bbl
 *.bcf
 *.blg

@@ -1,95 +1,44 @@
 # IPBeja academic report template
 
-XeLaTeX starter for academic work, aligned with the IPBeja 2024 norms supplied with this project. The companion `mecc-beamer-template` is for presentations; slide decks are not academic reports.
+A small, standalone XeLaTeX project aligned to the IPBeja academic-document rules (September 2024). It follows the structure and useful capabilities of JPB's official `Formato IPBeja` template without requiring its custom class, extensive macros, bundled sample prose, or nested build tooling.
 
-## Compile
+## Build
 
-Use XeLaTeX and Biber (Overleaf: Menu → Compiler → XeLaTeX; bibliography tool Biber):
+Requirements: XeLaTeX, Biber, and TeX Live packages for `fontspec`, `babel`, `biblatex-apa`, `geometry`, `setspace`, `titlesec`, `fancyhdr`, `caption`, `listings` and `hyperref`.
 
 ```sh
-latexmk -xelatex main.tex
+xelatex main.tex
+biber main
+xelatex main.tex
+xelatex main.tex
 ```
+
+Run all commands from this directory. The EB Garamond font files (OFL-licensed; see `fonts/eb-garamond/OFL.txt`) and institutional logo are included, so the template does not depend on host font installation. Do not edit the generated PDF; edit `.tex` files and rebuild.
 
 ## Start a document
 
-1. Edit the metadata macros near the top of `main.tex` (school, programme, course, title, author, supervisor, year).
-2. Replace the cover, abstract, keywords and sample chapter text with your work.
-3. Split chapters into separate `.tex` files under `pages/` and `\\input{pages/name}` from `main.tex` as needed.
-4. Add sources to `main.bib`; cite them with `\\parencite{key}` or `\\textcite{key}`. The sample entries are placeholders and must be corrected to the actual source metadata before submission.
-5. Add optional jury, acknowledgements, glossary, appendices or annexes only when applicable. Generate category indexes only when relevant (the norms recommend them for more than five items).
+1. Replace the bracketed fields in `main.tex` (institution/school/programme, course, title, optional subtitle, full author name, supervisor/declaration and year).
+2. Write the Portuguese summary and English abstract in `frontmatter/abstracts.tex`; each must be 100–250 words, followed by 3–6 semicolon-separated keywords on the same page.
+3. Replace the example text in `chapters/01-introducao.tex`, `02-desenvolvimento.tex`, and `03-conclusao.tex`; add or rename chapter files and corresponding `\input` lines as needed.
+4. Add cited sources to `main.bib`; cite them in the text with `\textcite{key}` (narrative) or `\parencite{key}` (parenthetical). The APA author-date bibliography includes only cited sources.
+5. Uncomment optional front/back-matter inputs only when they apply. Indices for figures/tables/listings are required only when that category has **more than five** items; an abbreviation list is justified at **five or more** entries. Cite each appendix/annex in the text.
+6. Review the generated PDF against [`NORMAS.md`](NORMAS.md); LaTeX cannot verify word counts, source permissions, factual accuracy or every exceptional APA case.
 
-## Norms represented
+## Included capabilities
 
-- A4, 12 pt Garamond (EB Garamond, then system Garamond; TeX Gyre Pagella fallback), 1.5 line spacing, 1.27 cm paragraph indent.
-- 3 cm top/bottom and 2 cm left/right margins.
-- Roman-numbered front matter and Arabic-numbered main matter; chapter starts on odd pages.
-- Lower-right page number in 8 pt.
-- Portuguese APA author–date citations and alphabetically sorted references, printed under “Referências Bibliográficas”.
-- Cover fields include IPBeja, school/programme, course, title, full student name and Beja/year; no decorative cover artwork.
-- Summary and abstract placeholders note the 100–250 word range; keywords placeholders note 3–6 semicolon-separated terms.
+- Norm-compliant A4, 12 pt EB Garamond, 1.5 spacing, paragraph indent, margins and hierarchy/page numbering.
+- Institutional cover and title page, with optional jury, dedication, acknowledgements, acronym/symbol lists, contents, figure/table/code lists, glossary, bibliography, appendices and annexes.
+- Figures, tables, code listings, footnotes, clickable citations/references and Portuguese/English front matter.
+- APA 7 author-date citations through BibLaTeX/Biber, with full institutional author names in references.
 
-Check each course's instructions before submission; the norms permit requirements specific to a curricular unit. Cover and title-page line spacing/layout can need local adjustment to match the official visual model.
+## Project layout
 
-## Markdown -> PDF with Pandoc
+- `main.tex`: the complete, editable document setup and order of sections.
+- `frontmatter/`: abstracts and optional preliminary pages.
+- `chapters/`: sample body chapters.
+- `appendices/`, `annexes/`, `glossary/`: optional back matter examples.
+- `main.bib`: bibliography database.
+- `fonts/eb-garamond/`, `resources/`: bundled font and official IPBeja logo.
+- `NORMAS.md`: consolidated checklist and resolved differences between the three supplied PDFs and JPB template.
 
-The repo includes `pandoc-template.tex`, a Pandoc-facing copy of the template with all cover/front-matter variables wired to Markdown front matter and a `$body$` insertion point for the Markdown content. Use it from the repository root so relative paths (`fonts/`, `resources/`, `main.bib`) resolve.
-
-```sh
-pandoc report.md \
-  --from=markdown \
-  --to=latex \
-  --standalone \
-  --template=pandoc-template.tex \
-  --top-level-division=chapter \
-  --syntax-highlighting=none \
-  --biblatex \
-  --output=report.tex
-
-latexmk -xelatex -interaction=nonstopmode -halt-on-error report.tex
-```
-
-### Required Markdown front matter
-
-```markdown
----
-title: "Título do trabalho"
-subtitle: "Subtítulo opcional"
-author:
-  - "Nome completo do/a estudante"
-degree: "Ciclo de estudos"
-course: "Unidade curricular"
-supervisor: "Orientador/a (opcional)"
-year: "2026"
-institution: "Instituto Politécnico de Beja"
-school: "Escola Superior de Tecnologia e Gestão"
-
-abstract-pt: |
-  Resumo em português (100–250 palavras).
-
-keywords-pt:
-  - "Palavra-chave 1"
-  - "Palavra-chave 2"
-
-abstract-en: |
-  Abstract in English (100–250 words).
-
-keywords-en:
-  - "Keyword 1"
-  - "Keyword 2"
----
-
-# Introdução
-
-Conteúdo do primeiro capítulo...
-
-## Secção
-
-Mais conteúdo...
-```
-
-### Notes
-
-- `--top-level-division=chapter` makes `#` headings become `\chapter`, matching the `book` class.
-- `--biblatex` produces LaTeX citations for the existing BibLaTeX/Biber setup; add sources to `main.bib` and cite with `[@key]` or `[@key, p. 12]` in Markdown.
-- Fonts and logo are loaded via relative paths; run from the repo root.
-- The template adds minimal Pandoc support packages (`longtable`, `caption`, `\tightlist`, etc.). Complex Markdown (multi-page tables, raw LaTeX) may need more definitions—compare with `pandoc --print-default-template=latex` when needed.
+The template deliberately avoids a custom document class, bespoke cover macros, build scripts, Python and a Pandoc template. Use standard LaTeX commands and packages; preserve the cited institutional requirements while changing content.
