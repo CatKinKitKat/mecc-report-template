@@ -4,7 +4,7 @@ A small, standalone XeLaTeX project aligned to the IPBeja academic-document rule
 
 ## Build
 
-Requirements: XeLaTeX, Biber, and TeX Live packages for `fontspec`, `babel`, `biblatex-apa`, `geometry`, `setspace`, `titlesec`, `fancyhdr`, `caption`, `listings` and `hyperref`.
+Requirements: XeLaTeX, Biber, and TeX Live packages for `fontspec`, `babel`, `biblatex`, `geometry`, `setspace`, `titlesec`, `fancyhdr`, `caption`, `listings` and `hyperref`.
 
 ```sh
 xelatex main.tex
@@ -20,7 +20,7 @@ Run all commands from this directory. The EB Garamond font files (OFL-licensed; 
 1. Replace the bracketed fields in `main.tex` (institution/school/programme, course, title, optional subtitle, full author name, supervisor/declaration and year).
 2. Write the Portuguese summary and English abstract in `frontmatter/abstracts.tex`; each must be 100–250 words, followed by 3–6 semicolon-separated keywords on the same page.
 3. Replace the example text in `chapters/01-introducao.tex`, `02-desenvolvimento.tex`, and `03-conclusao.tex`; add or rename chapter files and corresponding `\input` lines as needed.
-4. Add cited sources to `main.bib`; cite them in the text with `\textcite{key}` (narrative) or `\parencite{key}` (parenthetical). The APA author-date bibliography includes only cited sources.
+4. Add cited sources to `main.bib`; cite them in the text with `\textcite{key}` (narrative) or `\parencite{key}` (parenthetical). The IEEE numeric bibliography includes only cited sources.
 5. Uncomment optional front/back-matter inputs only when they apply. Indices for figures/tables/listings are required only when that category has **more than five** items; an abbreviation list is justified at **five or more** entries. Cite each appendix/annex in the text.
 6. Review the generated PDF against [`NORMAS.md`](NORMAS.md); LaTeX cannot verify word counts, source permissions, factual accuracy or every exceptional APA case.
 
@@ -29,7 +29,7 @@ Run all commands from this directory. The EB Garamond font files (OFL-licensed; 
 - Norm-compliant A4, 12 pt EB Garamond, 1.5 spacing, paragraph indent, margins and hierarchy/page numbering.
 - Institutional cover and title page, with optional jury, dedication, acknowledgements, acronym/symbol lists, contents, figure/table/code lists, glossary, bibliography, appendices and annexes.
 - Figures, tables, code listings, footnotes, clickable citations/references and Portuguese/English front matter.
-- APA 7 author-date citations through BibLaTeX/Biber, with full institutional author names in references.
+- IEEE numeric citations through BibLaTeX/Biber, with full institutional author names in references.
 
 ## Project layout
 
